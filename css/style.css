@@ -1,0 +1,239 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #070b14;
+      background-image: radial-gradient(circle at 50% 25%, #0e1628 0%, #070b14 68%, #04070d 100%);
+      color: #f1f5f9;
+      overflow: hidden;
+      min-height: 100vh;
+      width: 100vw;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-poetic {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Bintang-bintang halus berkedip pelan */
+    .star {
+      position: absolute;
+      background: #f8fafc;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle var(--duration) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.12; transform: scale(0.8); }
+      50% { opacity: 0.85; transform: scale(1.15); }
+    }
+
+    /* Efek glow in the dark putih kekuningan lembut untuk "hai" */
+    .glow-hai {
+      color: #fffbe6;
+      text-shadow:
+        0 0 12px rgba(254, 243, 199, 0.7),
+        0 0 28px rgba(253, 224, 71, 0.35),
+        0 0 55px rgba(250, 204, 21, 0.18);
+    }
+
+    /* Glow lembut untuk teks narasi */
+    .glow-narration {
+      color: #f1f5f9;
+      text-shadow:
+        0 0 14px rgba(226, 232, 240, 0.45),
+        0 0 30px rgba(148, 163, 184, 0.2);
+    }
+
+    /* Glow hangat untuk teks penutup & saat cahaya menyapa */
+    .glow-warm {
+      color: #fef3c7;
+      text-shadow:
+        0 0 16px rgba(253, 224, 71, 0.55),
+        0 0 36px rgba(245, 158, 11, 0.3);
+    }
+
+    /* Garis permukaan laut tipis */
+    .sea-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 66%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(148, 163, 184, 0.04) 0%,
+        rgba(203, 213, 225, 0.4) 30%,
+        rgba(226, 232, 240, 0.68) 50%,
+        rgba(203, 213, 225, 0.4) 70%,
+        rgba(148, 163, 184, 0.04) 100%
+      );
+      box-shadow: 0 0 14px rgba(186, 230, 253, 0.25);
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    /* Perahu layar container: bergerak mulus tanpa jeda */
+    #boat-wrapper {
+      position: absolute;
+      top: 66%;
+      left: 112%;
+      transform: translate(-50%, -88%);
+      z-index: 20;
+      will-change: left;
+    }
+
+    .boat-bob {
+      animation: bobbing 4.4s ease-in-out infinite;
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-5px) rotate(1.2deg); }
+    }
+
+    .boat-rest .boat-bob {
+      animation: bobbingCalm 6s ease-in-out infinite;
+    }
+
+    @keyframes bobbingCalm {
+      0%, 100% { transform: translateY(0px) rotate(-0.4deg); }
+      50% { transform: translateY(-2.5px) rotate(0.4deg); }
+    }
+
+    /* Refleksi lembut perahu di air */
+    .boat-reflection {
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 3px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(226, 232, 240, 0.25) 0%, transparent 75%);
+      transition: background 2s ease;
+    }
+
+    /* Masking bawah garis laut agar mercusuar tersembunyi dulu lalu terlihat perlahan */
+    .lighthouse-mask {
+      position: absolute;
+      bottom: 34%; /* tepat di atas garis laut 66% */
+      left: 16%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 190px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    #lighthouse-inner {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0; /* disembunyikan dulu di awal */
+      transition: opacity 2.8s ease;
+    }
+
+    #lighthouse-inner.visible {
+      opacity: 1;
+    }
+
+    /* Sorotan cahaya kuning hangat dipaskan tepat di ruang lampu mercusuar */
+    #beam-container {
+      position: absolute;
+      top: calc(66% - 147px); /* tepat setinggi ruang lampu SVG mercusuar */
+      left: 16%; /* sejajar dengan posisi mercusuar */
+      width: 0;
+      height: 0;
+      z-index: 14;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 2.6s ease;
+    }
+
+    #beam-container.visible {
+      opacity: 1;
+    }
+
+    .beam-cone {
+      position: absolute;
+      top: 0;
+      left: 6px; /* mulai tepat dari sisi kanan ruang lampu */
+      width: 82vw;
+      max-width: 1050px;
+      height: 260px;
+      transform-origin: 0% 50%;
+      transform: translateY(-50%) rotate(var(--beam-angle, 10deg));
+      background: linear-gradient(
+        90deg,
+        rgba(254, 240, 138, 0.42) 0%,
+        rgba(253, 224, 71, 0.22) 25%,
+        rgba(251, 191, 36, 0.08) 58%,
+        transparent 100%
+      );
+      clip-path: polygon(0 46%, 100% 0%, 100% 100%, 0 54%);
+      filter: blur(12px);
+      transition: opacity 0.6s ease;
+    }
+
+    /* Pantulan cahaya hangat di permukaan laut */
+    #sea-reflection {
+      position: absolute;
+      top: 66%;
+      left: 16%;
+      width: 68vw;
+      max-width: 850px;
+      height: 95px;
+      transform: translate(-10%, 0);
+      background: radial-gradient(ellipse at 12% 0%, rgba(253, 224, 71, 0.22) 0%, rgba(251, 191, 36, 0.06) 45%, transparent 75%);
+      opacity: 0;
+      transition: opacity 2.6s ease;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    #sea-reflection.visible {
+      opacity: 1;
+    }
+
+    /* Transisi fade in/out teks satu baris */
+    #intro-text {
+      transition: opacity 1.8s ease, transform 1.8s ease;
+    }
+
+    #narrative-text {
+      transition: opacity 1.35s ease, transform 1.35s ease;
+    }
+
+    /* Responsif HP */
+    @media (max-width: 640px) {
+      .lighthouse-mask {
+        left: 14%;
+        transform: translateX(-50%) scale(0.8);
+        transform-origin: bottom center;
+      }
+      #beam-container {
+        top: calc(66% - 118px); /* sesuaikan dengan scale(0.8) di HP */
+        left: 14%;
+      }
+      .beam-cone {
+        width: 95vw;
+      }
+      #sea-reflection {
+        left: 14%;
+        width: 85vw;
+      }
+      #boat-wrapper svg {
+        width: 66px;
+        height: 66px;
+      }
+    }

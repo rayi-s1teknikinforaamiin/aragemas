@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelaut &amp; Mercusuar — Kotak yang Hanyut</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/kotak.css">
+</head>
+<body class="relative page-ready">
+  <div id="stars-layer" class="fixed inset-0 pointer-events-none z-0"></div>
+  <div class="fixed inset-0 pointer-events-none z-5" style="background: radial-gradient(circle at center, transparent 42%, rgba(3, 5, 11, 0.72) 100%);"></div>
+
+  <main class="fixed inset-0 flex flex-col items-center justify-center px-6 -mt-28 sm:-mt-32 z-30 pointer-events-none">
+    <p id="narrative-text" class="font-serif-poetic text-xl sm:text-3xl md:text-[2.15rem] tracking-wide text-center max-w-3xl leading-snug glow-narration opacity-0 translate-y-2 px-4"></p>
+  </main>
+
+  <div id="lighthouse-beam" class="lighthouse-beam"></div>
+
+  <div class="sea-body">
+    <div class="sea-reflection"></div>
+  </div>
+  <div class="sea-line"></div>
+
+  <div id="lighthouse-el" class="lighthouse-wrap">
+    <svg width="110" height="175" viewBox="0 0 110 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 175C22 162 36 156 55 156C74 156 88 162 98 175H12Z" fill="#0b1220"/>
+      <path d="M44 158L48 38H62L66 158H44Z" fill="#1e293b"/>
+      <path d="M55 38H62L66 158H57L55 38Z" fill="#334155"/>
+      <path d="M46.6 72H63.4L64 84H46L46.6 72Z" fill="#475569"/>
+      <path d="M45.4 108H64.6L65.2 120H44.8L45.4 108Z" fill="#475569"/>
+      <rect x="42" y="34" width="26" height="4" rx="1.5" fill="#64748b"/>
+      <rect id="lamp-room" x="47" y="18" width="16" height="16" rx="2" fill="#fef08a"/>
+      <path d="M44 18L55 6L66 18H44Z" fill="#1e293b"/>
+      <circle cx="55" cy="5" r="1.5" fill="#cbd5e1"/>
+    </svg>
+  </div>
+
+  <div id="girl-shore" class="girl-shore">
+    <svg width="24" height="44" viewBox="0 0 24 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="7" r="4.2" fill="#fef9c3"/>
+      <path d="M8 7C7.5 11.5 7 15 6.5 18.5C8.5 17 10 15.5 10.5 13H13.5C14 15.5 15.5 17 17.5 18.5C17 15 16.5 11.5 16 7C16 4 14 2.5 12 2.5C10 2.5 8 4 8 7Z" fill="#e2e8f0" opacity="0.85"/>
+      <path d="M9.5 12.5H14.5L18.5 34H5.5L9.5 12.5Z" fill="#fef9c3" opacity="0.92"/>
+      <line x1="10" y1="34" x2="9.5" y2="43" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="14" y1="34" x2="14.5" y2="43" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div id="drift-box" class="drift-box bobbing">
+    <div class="box-inner">
+      <svg width="26" height="22" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="7" width="22" height="14" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+        <rect x="1" y="4" width="24" height="4.5" rx="1.2" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
+        <rect x="11.5" y="4" width="3" height="17" fill="#be123c" opacity="0.9"/>
+        <path d="M13 4C11 1 8.5 1.5 9.5 3.8C10 4.5 12 4.5 13 4Z" fill="#e11d48"/>
+        <path d="M13 4C15 1 17.5 1.5 16.5 3.8C16 4.5 14 4.5 13 4Z" fill="#e11d48"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="boat-wrapper" class="boat-wrap">
+    <svg width="84" height="84" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="50" y1="16" x2="50" y2="73" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M48 20L20 65C30 67 40 67 48 65V20Z" fill="rgba(241, 245, 249, 0.92)"/>
+      <path d="M52 26L75 65C67 67 59 67 52 65V26Z" fill="rgba(203, 213, 225, 0.72)"/>
+      <path d="M50 16L60 19L50 22V16Z" fill="#e2e8f0" opacity="0.8"/>
+      <path d="M16 72H84L74 84H26L16 72Z" fill="#cbd5e1" opacity="0.9"/>
+      <path d="M16 72H84L80 76H20L16 72Z" fill="#f8fafc" opacity="0.95"/>
+    </svg>
+    <div class="boat-reflection"></div>
+  </div>
+
+  <div id="center-box-overlay" class="center-box-overlay">
+    <div class="big-box-wrap">
+      <svg width="148" height="132" viewBox="0 0 148 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="74" cy="72" rx="64" ry="48" fill="rgba(254, 240, 138, 0.16)" />
+        <rect x="20" y="44" width="108" height="74" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+        <rect x="14" y="28" width="120" height="22" rx="5" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+        <rect x="66" y="28" width="16" height="90" fill="#be123c"/>
+        <rect x="20" y="72" width="108" height="13" fill="#be123c" opacity="0.92"/>
+        <path d="M74 28C62 6 42 10 48 25C52 32 68 31 74 28Z" fill="#e11d48"/>
+        <path d="M74 28C86 6 106 10 100 25C96 32 80 31 74 28Z" fill="#e11d48"/>
+        <circle cx="74" cy="28" r="6" fill="#9f1239"/>
+      </svg>
+    </div>
+    <p class="font-serif-poetic italic text-2xl sm:text-3xl text-amber-100 mt-5 text-center px-6">
+      Sebuah kotak kecil sampai di tepi mercusuar.
+    </p>
+    <button id="open-btn" type="button" class="open-btn">Buka Kotak</button>
+  </div>
+
+  <div class="fixed bottom-5 right-6 z-40 flex items-center gap-4">
+    <button id="skip-btn" class="text-[11px] tracking-[0.2em] uppercase text-slate-400/60 hover:text-amber-200 transition-opacity duration-700 cursor-pointer">
+      Lewati
+    </button>
+    <button id="replay-btn" class="text-[11px] tracking-[0.2em] uppercase text-amber-200/80 border border-amber-200/30 bg-slate-900/30 px-4 py-1.5 rounded-full backdrop-blur-sm hover:bg-amber-300/15 hover:border-amber-200/60 transition-all duration-1000 opacity-0 pointer-events-none cursor-pointer">
+      Ulangi
+    </button>
+  </div>
+  <script src="js/kotak.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+  /* Tema dasar serasi dengan index.html */
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      min-height: 100vh;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    body.page-visible {
+      opacity: 1;
+    }
+
+    .font-serif-poetic {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Animasi bintang lembut */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.9); }
+      50% { opacity: 0.85; transform: scale(1.1); }
+    }
+
+    .star {
+      position: absolute;
+      background-color: #f8fafc;
+      border-radius: 50%;
+      animation: twinkle var(--duration, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Animasi pesawat kertas terbang masuk lalu mendarat lembut di tangan */
+    @keyframes flyToHand {
+      0% {
+        transform: translate(45vw, -35vh) rotate(-25deg) scale(0.35);
+        opacity: 0;
+      }
+      35% {
+        opacity: 1;
+      }
+      75% {
+        transform: translate(-18px, -14px) rotate(6deg) scale(1.04);
+      }
+      100% {
+        transform: translate(0, 0) rotate(-4deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Efek mengambang sangat halus setelah dipegang */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-6px) rotate(-2deg); }
+    }
+
+    .paper-plane-wrap {
+      animation: flyToHand 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .paper-plane-wrap.ready {
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    /* Efek denyut cahaya kuning sebagai isyarat untuk ditekan */
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.75; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Efek glow pada teks petunjuk */
+    .glow-soft {
+      text-shadow: 0 0 18px rgba(254, 240, 138, 0.45), 0 0 36px rgba(253, 224, 71, 0.2);
+    }
+
+    /* Transisi muncul lembut */
+    .fade-in-slow {
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    /* Tangan perempuan masuk perlahan dari bawah */
+    @keyframes handRise {
+      0% { transform: translateY(60px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .hand-container {
+      animation: handRise 2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+      opacity: 0;
+    }
+
+    /* Animasi jejak kilau saat pesawat dibuka */
+    @keyframes openFade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.18) translateY(-20px); }
+    }
+
+    .plane-opened {
+      animation: openFade 0.9s ease forwards;
+      pointer-events: none;
+    }

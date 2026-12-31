@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelaut &amp; Mercusuar — Untukmu</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body class="relative">
+
+  <!-- Lapisan Bintang -->
+  <div id="stars-layer" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Vignette Lembut -->
+  <div class="fixed inset-0 pointer-events-none z-5" style="background: radial-gradient(circle at center, transparent 42%, rgba(3, 5, 11, 0.72) 100%);"></div>
+
+  <!-- Teks Tengah: "HAI" & Narasi Satu Baris -->
+  <main class="fixed inset-0 flex flex-col items-center justify-center px-6 -mt-24 sm:-mt-28 z-30 pointer-events-none">
+    <!-- Pembuka "HAI" -->
+    <h1 id="intro-text" class="font-serif-poetic text-6xl sm:text-8xl tracking-[0.22em] font-normal glow-hai opacity-0 scale-95">
+      HAI
+    </h1>
+
+    <!-- Narasi One-Liner -->
+    <p id="narrative-text" class="font-serif-poetic text-xl sm:text-3xl md:text-[2.15rem] tracking-wide text-center max-w-3xl leading-snug glow-narration opacity-0 translate-y-2 absolute px-4">
+    </p>
+  </main>
+
+  <!-- Cahaya & Pantulan Mercusuar -->
+  <div id="sea-reflection"></div>
+  <div id="beam-container">
+    <div class="beam-cone"></div>
+  </div>
+
+  <!-- Garis Permukaan Laut -->
+  <div id="sea-line" class="sea-line z-10"></div>
+
+  <!-- Mercusuar SVG (muncul dari bawah garis laut) -->
+  <div class="lighthouse-mask">
+    <div id="lighthouse-inner">
+      <svg width="110" height="175" viewBox="0 0 110 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pulau/karang kecil -->
+        <path d="M12 175C22 162 36 156 55 156C74 156 88 162 98 175H12Z" fill="#0b1220"/>
+        <!-- Menara -->
+        <path d="M44 158L48 38H62L66 158H44Z" fill="#1e293b"/>
+        <!-- Aksen sisi terkena cahaya -->
+        <path d="M55 38H62L66 158H57L55 38Z" fill="#334155"/>
+        <!-- Strip halus -->
+        <path d="M46.6 72H63.4L64 84H46L46.6 72Z" fill="#475569"/>
+        <path d="M45.4 108H64.6L65.2 120H44.8L45.4 108Z" fill="#475569"/>
+        <!-- Balkon -->
+        <rect x="42" y="34" width="26" height="4" rx="1.5" fill="#64748b"/>
+        <!-- Ruang Lampu -->
+        <rect x="47" y="18" width="16" height="16" rx="2" fill="#fef08a"/>
+        <!-- Atap -->
+        <path d="M44 18L55 6L66 18H44Z" fill="#1e293b"/>
+        <circle cx="55" cy="5" r="1.5" fill="#cbd5e1"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Perahu Layar Minimalis SVG -->
+  <div id="boat-wrapper">
+    <div class="boat-bob relative">
+      <svg width="84" height="84" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tiang -->
+        <line x1="50" y1="16" x2="50" y2="73" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Layar Utama -->
+        <path d="M48 20L20 65C30 67 40 67 48 65V20Z" fill="rgba(241, 245, 249, 0.92)"/>
+        <!-- Layar Kedua -->
+        <path d="M52 26L75 65C67 67 59 67 52 65V26Z" fill="rgba(203, 213, 225, 0.72)"/>
+        <!-- Bendera kecil -->
+        <path d="M50 16L60 19L50 22V16Z" fill="#e2e8f0" opacity="0.8"/>
+        <!-- Lambung perahu -->
+        <path d="M16 72H84L74 84H26L16 72Z" fill="#cbd5e1" opacity="0.9"/>
+        <path d="M16 72H84L80 76H20L16 72Z" fill="#f8fafc" opacity="0.95"/>
+      </svg>
+      <div class="boat-reflection"></div>
+    </div>
+  </div>
+
+  <!-- Kontrol Sangat Minimalis di Pojok Bawah -->
+  <div class="fixed bottom-5 right-6 z-40 flex items-center gap-4">
+    <button id="skip-btn" class="text-[11px] tracking-[0.2em] uppercase text-slate-400/60 hover:text-amber-200 transition-opacity duration-700 cursor-pointer">
+      Lewati
+    </button>
+    <button id="replay-btn" class="text-[11px] tracking-[0.2em] uppercase text-amber-200/80 border border-amber-200/30 bg-slate-900/30 px-4 py-1.5 rounded-full backdrop-blur-sm hover:bg-amber-300/15 hover:border-amber-200/60 transition-all duration-1000 opacity-0 pointer-events-none cursor-pointer">
+      Ulangi
+    </button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
